@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Sekcja kategorii */
+#categories_id {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    text-align: left;
+}
+
+#categories_id h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+#categories_id label {
+    display: block;
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 18px;
+    color: #333;
+}
+
+#categories_id label:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+#categories_id input[type="checkbox"] {
+    margin-right: 15px;
+    transform: scale(1.3);
+    cursor: pointer;
+}
+
+/* Główna sekcja quizu */
+main {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    display: none;
+}
+
+main:not([hidden]) {
+    display: block;
+}
+
+#product {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Kontener dla opcji - GRID 2x2 */
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.option {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    border: 3px solid transparent;
+    user-select: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-color: #667eea;
+}
+
+/* Kolory dla odpowiedzi */
+.option[style*="green"] {
+    background: linear-gradient(135deg, #4CAF50, #45a049) !important;
+    color: white;
+    animation: pulse 0.6s ease;
+}
+
+.option[style*="red"] {
+    background: linear-gradient(135deg, #f44336, #d32f2f) !important;
+    color: white;
+    animation: shake 0.5s ease;
+}
+
+.option[style*="cyan"] {
+    background: linear-gradient(135deg, #00bcd4, #0097a7) !important;
+    color: white;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Przyciski */
+button {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+/* Ukrywanie elementów */
+[hidden] {
+    display: none !important;
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    #categories_id, main {
+        padding: 20px;
+    }
+    
+    #product {
+        font-size: 20px;
+        padding: 20px;
+        min-height: 100px;
+    }
+    
+    .options-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .option {
+        padding: 20px;
+        font-size: 20px;
+        min-height: 80px;
+    }
+    
+    button {
+        padding: 15px 30px;
+        font-size: 16px;
+    }
+}

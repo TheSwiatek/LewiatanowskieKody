@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Lewiatan - Nauka kodów</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="categories_id">
+        <h1>Wybierz kategorie do nauki</h1>
+        <label for="warzywa"><input type="checkbox" name="opt" id="warzywa">Warzywa</label>
+        <label for="nowaKaya"><input type="checkbox" name="opt" id="nowaKaya">NowaKaya</label>
+        <label for="zabczynscy"><input type="checkbox" name="opt" id="zabczynscy">Zabczynscy</label>
+        <label for="warowny"><input type="checkbox" name="opt" id="warowny">Warowny</label>
+        <label for="bulki"><input type="checkbox" name="opt" id="bulki">Bulki</label>
+        <button onclick="categories()">Potwierdz kategorie</button>
+    </section>
+
+    <main id="main" hidden>
+        <h1 id="product">nazwa produktu</h1>
+        <!-- KONTENER DLA OPCJI - UKŁAD 2x2 -->
+        <div class="options-container">
+            <h3 class="option" id="option1" onclick="ans(1)">opcja 1</h3>
+            <h3 class="option" id="option2" onclick="ans(2)">opcja 2</h3>
+            <h3 class="option" id="option3" onclick="ans(3)">opcja 3</h3>
+            <h3 class="option" id="option4" onclick="ans(4)">opcja 4</h3>
+        </div>
+        <button onclick="new_product()">Kolejne</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
